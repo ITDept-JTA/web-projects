@@ -1,3 +1,8 @@
+/*hide nav intele*/
+html.hide-jta-nav div.jta-nav {
+    display: none !important;
+}
+
 /*rule icon override*/
 .rules-icons img {
     max-width: 100%!important;
