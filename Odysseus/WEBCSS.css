@@ -1,5 +1,7 @@
 /*hide nav intele*/
-html.hide-jta-nav div.jta-nav {
+html.hide-jta-elements div.jta-nav,
+html.hide-jta-elements .fbx-100.header-contact,
+html.hide-jta-elements .floating-buttons a.floating-btn.flexi-btn  {
     display: none !important;
 }
 
