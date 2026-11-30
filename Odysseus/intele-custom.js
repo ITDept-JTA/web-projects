@@ -1,17 +1,21 @@
 (function() {
-    const trustedDomain = "inteletravel.jtatravel.co.uk";
+    const trustedDomains = [
+        "inteletravel.jtatravel.co.uk"
+    ];
 
     try {
-        if (document.referrer) {
-            const referrer = new URL(document.referrer);
+        const referrer = document.referrer;
 
-            if (referrer.hostname === trustedDomain) {
+        if (referrer) {
+            const hostname = new URL(referrer).hostname;
+
+            if (trustedDomains.includes(hostname)) {
                 sessionStorage.setItem("hideJtaNav", "true");
             }
         }
-    } catch (e) {}
 
-    if (sessionStorage.getItem("hideJtaNav") === "true") {
-        document.documentElement.classList.add("hide-jta-nav");
-    }
+        if (sessionStorage.getItem("hideJtaNav") === "true") {
+            document.documentElement.classList.add("hide-jta-elements");
+        }
+    } catch (e) {}
 })();
