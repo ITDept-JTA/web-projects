@@ -1,13 +1,17 @@
-document.addEventListener("DOMContentLoaded", function () {
-    try {
-        const referrer = new URL(document.referrer);
+(function() {
+    const trustedDomain = "inteletravel.jtatravel.co.uk";
 
-        if (referrer.hostname === "inteletravel.jtatravel.co.uk") {
-            document.querySelectorAll("div.jta-nav").forEach(function(nav) {
-                nav.style.display = "none";
-            });
+    try {
+        if (document.referrer) {
+            const referrer = new URL(document.referrer);
+
+            if (referrer.hostname === trustedDomain) {
+                sessionStorage.setItem("hideJtaNav", "true");
+            }
         }
-    } catch (e) {
-        // No valid referrer; leave navigation visible
+    } catch (e) {}
+
+    if (sessionStorage.getItem("hideJtaNav") === "true") {
+        document.documentElement.classList.add("hide-jta-nav");
     }
-});
+})();
