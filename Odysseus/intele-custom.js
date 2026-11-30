@@ -1,15 +1,11 @@
 (function() {
-    const trustedDomains = [
-        "inteletravel.jtatravel.co.uk"
-    ];
+    const trustedDomain = "inteletravel.jtatravel.co.uk";
 
     try {
-        const referrer = document.referrer;
+        if (document.referrer) {
+            const hostname = new URL(document.referrer).hostname;
 
-        if (referrer) {
-            const hostname = new URL(referrer).hostname;
-
-            if (trustedDomains.includes(hostname)) {
+            if (hostname === trustedDomain) {
                 sessionStorage.setItem("hideJtaNav", "true");
             }
         }
