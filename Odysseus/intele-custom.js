@@ -6,23 +6,23 @@
 
     // Clear the setting on the admin login page
     if (currentPath === "/admin/login.aspx") {
-        sessionStorage.removeItem(flag);
+        localStorage.removeItem(flag);
         document.documentElement.classList.remove("hide-jta-elements");
         return;
     }
 
     try {
-        // Detect arrival from InteleTravel
+        // Detect arrival from InteleTravel SSO
         if (document.referrer) {
             const hostname = new URL(document.referrer).hostname;
 
             if (hostname === trustedDomain) {
-                sessionStorage.setItem(flag, "true");
+                localStorage.setItem(flag, "true");
             }
         }
 
-        // Hide elements throughout the browser session
-        if (sessionStorage.getItem(flag) === "true") {
+        // Keep elements hidden across tabs and browser restarts
+        if (localStorage.getItem(flag) === "true") {
             document.documentElement.classList.add("hide-jta-elements");
         }
 
