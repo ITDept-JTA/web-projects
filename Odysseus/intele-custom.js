@@ -1,11 +1,13 @@
 document.addEventListener("DOMContentLoaded", function () {
-    const referrer = document.referrer;
+    try {
+        const referrer = new URL(document.referrer);
 
-    if (referrer.startsWith("https://inteletravel.jtatravel.co.uk/")) {
-        const nav = document.querySelector("div.jta-nav");
-
-        if (nav) {
-            nav.style.display = "none";
+        if (referrer.hostname === "inteletravel.jtatravel.co.uk") {
+            document.querySelectorAll("div.jta-nav").forEach(function(nav) {
+                nav.style.display = "none";
+            });
         }
+    } catch (e) {
+        // No valid referrer; leave navigation visible
     }
 });
