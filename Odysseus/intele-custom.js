@@ -2,11 +2,24 @@
     const trustedDomain = "inteletravel.jtatravel.co.uk";
     const flag = "hideJtaNav";
     const activityKey = "jtaLastActivity";
-    const inactivityLimit = 60 * 60 * 1000; // 1 hour
+    const inactivityLimit = 3 * 60 * 60 * 1000;
 
     const currentPath = window.location.pathname.toLowerCase();
     const params = new URLSearchParams(window.location.search);
 
+// Clear navigation preference when logout link is clicked
+document.addEventListener("click", function(event) {
+    const logoutLink = event.target.closest(
+        'a[href="https://book.jtacruise.co.uk/admin/logout.aspx?logout=1"]'
+    );
+
+    if (logoutLink) {
+        localStorage.removeItem("hideJtaNav");
+        localStorage.removeItem("jtaLastActivity");
+        document.documentElement.classList.remove("hide-jta-elements");
+    }
+});
+    
     // Clear preference on admin login or logout
     if (
         currentPath === "/admin/login.aspx" ||
